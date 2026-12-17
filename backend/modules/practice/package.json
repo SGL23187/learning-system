@@ -1,0 +1,18 @@
+{
+  "name": "@lms/code-practice",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run src/practice.test.ts"
+  },
+  "dependencies": {
+    "@lms/contracts": "workspace:*",
+    "@lms/observation": "workspace:*",
+    "@lms/provider-wsl": "workspace:*",
+    "zod": "4.1.13"
+  }
+}

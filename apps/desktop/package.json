@@ -1,0 +1,17 @@
+{
+  "name": "@lms/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "electron dist/main.cjs"
+  },
+  "dependencies": {
+    "@lms/host": "workspace:*"
+  },
+  "devDependencies": {
+    "electron": "44.7.0"
+  }
+}

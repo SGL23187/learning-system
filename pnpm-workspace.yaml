@@ -1,0 +1,12 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+  - 'backend/modules/*'
+  - 'backend/providers/*'
+  - 'frontend/runtime'
+  - 'frontend/ui-kit'
+  - 'frontend/modules/*'
+  - 'courses/*'
+allowBuilds:
+  esbuild: true
+  electron: true

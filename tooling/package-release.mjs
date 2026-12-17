@@ -1,0 +1,26 @@
+import { cp, mkdir, rm, readFile, writeFile, rename, stat } from 'node:fs/promises';
+import { existsSync, readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import electronPath from 'electron';
+import path from 'node:path';
+if (process.platform !== 'win32') throw new Error('当前打包脚本面向 Windows x64 Release。');
+const here = path.dirname(fileURLToPath(import.meta.url)); const root = path.resolve(here, '..');
+const version = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8')).version;
+for (const required of ['apps/web/dist/index.html', 'apps/desktop/dist/main.cjs', 'apps/desktop/dist/preload.cjs', 'apps/desktop/dist/host.mjs']) if (!existsSync(path.join(root, required))) throw new Error('缺少构建产物: ' + required + '，先运行 pnpm build。');
+const electronDist = path.dirname(electronPath); const releaseRoot = path.join(root, 'release'); const appDir = path.join(releaseRoot, `learning-system-win32-x64-v${version}`);
+await rm(appDir, { recursive: true, force: true }); await mkdir(releaseRoot, { recursive: true });
+console.log('copy runtime…'); await cp(electronDist, appDir, { recursive: true });
+const originalExe = path.join(appDir, 'electron.exe'); const productExe = path.join(appDir, 'LearningSystem.exe'); if (existsSync(originalExe)) await rename(originalExe, productExe);
+const appResources = path.join(appDir, 'resources', 'app'); const dist = path.join(appResources, 'dist'); await mkdir(dist, { recursive: true });
+for (const file of ['main.cjs', 'preload.cjs', 'host.mjs']) await cp(path.join(root, 'apps/desktop/dist', file), path.join(dist, file));
+await cp(path.join(root, 'apps/web/dist'), path.join(dist, 'web'), { recursive: true });
+await writeFile(path.join(appResources, 'package.json'), JSON.stringify({ name: 'learning-system', productName: '高级学习系统', version, private: true, main: 'dist/main.cjs' }, null, 2) + '\n', 'utf8');
+const defaultApp = path.join(appDir, 'resources', 'default_app.asar'); await rm(defaultApp, { force: true });
+const archive = path.join(releaseRoot, `learning-system-win32-x64-v${version}.zip`); await rm(archive, { force: true });
+console.log('compress archive…'); const zip = spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', `Compress-Archive -Path '${appDir}\\*' -DestinationPath '${archive}' -CompressionLevel Optimal -Force`], { stdio: 'inherit' }); if (zip.status !== 0) throw new Error('压缩 Release 失败: ' + zip.status);
+const bytes = readFileSync(archive); const digest = createHash('sha256').update(bytes).digest('hex'); const dirSize = await dirSizeOf(appDir);
+const checksums = `${digest}  ${path.basename(archive)}\n`; await writeFile(archive + '.sha256', checksums, 'utf8');
+const exeStat = await stat(productExe); console.log(JSON.stringify({ event: 'release-ready', appDir, executable: productExe, archive, archiveBytes: bytes.length, appDirBytes: dirSize, sha256: digest }, null, 2));
+async function dirSizeOf(dir) { let total = 0; const { readdir } = await import('node:fs/promises'); for (const entry of await readdir(dir, { withFileTypes: true })) { const p = path.join(dir, entry.name); total += entry.isDirectory() ? await dirSizeOf(p) : (await stat(p)).size; } return total; }

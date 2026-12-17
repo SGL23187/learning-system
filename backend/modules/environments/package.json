@@ -1,0 +1,13 @@
+{
+  "name": "@lms/environments",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@lms/contracts": "workspace:*",
+    "@lms/kernel": "workspace:*"
+  }
+}

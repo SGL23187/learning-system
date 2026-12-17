@@ -1,0 +1,30 @@
+{
+  "sourceReceipt": {
+    "description": "Captured from real interaction; transient screenshot profile ids and private paths omitted.",
+    "initialSourceSha256": "23d6b09334911d84a90678c3e97ec95858d0a5cd2dce8785b0d4da9099691db3",
+    "savedSource": "docs/c-demo/answer.c",
+    "observedAt": "2026-12-17T13:14:02.030Z",
+    "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+  },
+  "error": {
+    "exitCode": 1,
+    "stderrLines": [
+      "<stdin>: In function ‘main’:",
+      "<stdin>:6:34: error: expected ‘;’ before ‘return’"
+    ],
+    "environmentNote": "Actual stderr also contains a WSL localhost proxy configuration warning. The real run did not execute the compiled program after this error.",
+    "kind": "compile"
+  },
+  "success": {
+    "kind": "run",
+    "ok": true,
+    "exitCode": 0,
+    "stdout": "answer=42\n",
+    "stderrNote": "Actual stderr contains the WSL localhost proxy configuration warning; exit code is 0 and stdout is compared separately.",
+    "durationMs": 121,
+    "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "expectedExactMatch": true,
+    "reloadedAfterPageRefresh": true,
+    "sourceOnDiskMatchesSaved": true
+  }
+}

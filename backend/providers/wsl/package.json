@@ -1,0 +1,21 @@
+{
+  "name": "@lms/provider-wsl",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./executor": "./src/executor.ts",
+    "./terminal": "./src/terminal.ts"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@lms/contracts": "workspace:*",
+    "@lms/environments": "workspace:*"
+  },
+  "devDependencies": {
+    "@lms/test-environment": "workspace:*"
+  }
+}

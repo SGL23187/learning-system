@@ -1,0 +1,28 @@
+{
+  "name": "@lms/host",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/main.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@lms/contracts": "workspace:*",
+    "@lms/protocol": "workspace:*",
+    "@lms/workspace-store": "workspace:*",
+    "@lms/course-first-lesson": "workspace:*",
+    "fflate": "0.8.2",
+    "zod": "4.1.13",
+    "@lms/kernel": "workspace:*",
+    "@lms/commands": "workspace:*",
+    "@lms/lessons": "workspace:*",
+    "@lms/diagnostics": "workspace:*",
+    "@lms/provider-wsl": "workspace:*",
+    "@lms/laboratory": "workspace:*",
+    "@lms/course-flipped-classroom": "workspace:*",
+    "@lms/course-os-experiments": "workspace:*",
+    "@lms/observation": "workspace:*",
+    "@lms/code-practice": "workspace:*"
+  }
+}

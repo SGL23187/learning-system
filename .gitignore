@@ -1,0 +1,17 @@
+node_modules/
+dist/
+out/
+coverage/
+*.tsbuildinfo
+*.log
+*.local
+.env
+.env.*
+!.env.example
+.runtime/
+.electron/
+release/
+artifacts/
+*.bak-*
+.DS_Store
+Thumbs.db

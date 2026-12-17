@@ -1,0 +1,106 @@
+/* Native-flow dock shell. Scoped to the browser composition so older feature rules keep their defaults.
+   Layout: one scroll pane owns lesson content; footer and terminal are siblings outside it.
+   No body classes, no fixed terminal, no height arithmetic tied to the terminal's pixel size. */
+.web-shell {
+  --web-controls-height: calc(56px + env(safe-area-inset-bottom, 0px));
+  width: 100%; min-height: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column;
+  place-items: normal; padding: 0; position: relative; isolation: isolate; overflow: hidden;
+}
+.web-shell::before { content: ''; position: fixed; inset: 0; z-index: -2; opacity: .35; pointer-events: none; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 72px 72px; mask-image: radial-gradient(ellipse at center, black, transparent 76%); }
+.web-shell::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: -1; background: radial-gradient(1200px 620px at 78% -10%, color-mix(in srgb, var(--accent-soft) 88%, transparent), transparent 68%), radial-gradient(860px 520px at -10% 105%, color-mix(in srgb, #d8c49d 18%, transparent), transparent 65%), var(--bg); }
+.web-shell > .shell__glow { position: absolute; z-index: -1; }
+.web-shell > .shell__mark { position: absolute; z-index: 3; top: max(16px, env(safe-area-inset-top, 0px)); left: max(24px, env(safe-area-inset-left, 0px)); pointer-events: none; }
+.web-shell > .shell__scroller { flex: 1 1 0%; height: 0; min-height: 0; min-width: 0; width: 100%; overflow-x: hidden; overflow-y: auto; overscroll-behavior: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; scroll-padding-top: 24px; scroll-padding-bottom: 24px; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.web-shell > .shell__scroller > .shell__stage { flex: none; width: min(100%, 840px); min-width: 0; margin-inline: auto; padding: max(92px, calc(env(safe-area-inset-top, 0px) + 68px)) max(20px, env(safe-area-inset-right, 0px)) 36px max(20px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: var(--space-4); }
+.web-shell.shell--with-terminal > .shell__scroller > .shell__stage { padding-top: max(54px, calc(env(safe-area-inset-top, 0px) + 42px)); padding-bottom: 32px; }
+.web-shell > .shell__controls { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-height: var(--web-controls-height); padding: 3px max(16px, env(safe-area-inset-right, 0px)) max(3px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.web-shell .command-trigger { position: static; flex: none; min-height: 44px; padding: 0 16px 0 12px; box-shadow: none; backdrop-filter: none; }
+.web-shell .command-trigger:hover { transform: none; }
+.web-shell > .contribution-error { flex: none; margin: 8px 12px; }
+.web-shell .context-panels { display: flex; flex-direction: column; gap: var(--space-4); }
+.web-shell .lesson-actions .ui-button, .web-shell .env-card__status .ui-button { min-height: 44px; }
+
+/* Terminal dock: occupies its own region at the bottom (or right on wide screens). */
+.web-shell > :has(> .terminal-dock) { flex: none; min-height: 0; min-width: 0; }
+.shell--with-terminal > .terminal-dock, .terminal-dock { width: 100%; flex: none; display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; border-top: 1px solid #2a3b50; border-radius: 0; background: #09101a; color: #d6e4f2; box-shadow: 0 -12px 28px -26px rgba(0,0,0,.85); font-family: var(--font-mono); }
+.terminal-dock__bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 54px; padding: 4px max(10px, env(safe-area-inset-right, 0px)) 4px max(10px, env(safe-area-inset-left, 0px)); background: #111c2a; border-bottom: 1px solid #223247; }
+.terminal-dock__tabs { display: flex; align-items: center; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.terminal-dock__tabs::-webkit-scrollbar { display: none; }
+.terminal-dock__tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none; min-height: 44px; padding: 0 12px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: #a5b9ce; font: 600 13px/1 var(--font-sans); white-space: nowrap; cursor: pointer; touch-action: manipulation; }
+.terminal-dock__tabs button.is-active { color: #eef6ff; background: #1a2b3e; border-color: #365775; }
+.terminal-dock__tabs .term-add { color: #8ac9fa; font-size: 19px; min-width: 44px; padding: 0 10px; }
+.terminal-dock__tabs button:disabled { opacity: .45; cursor: default; }
+.term-dot { width: 6px; height: 6px; border-radius: 50%; background: #42d392; }
+.term-dot--exited { background: #f0b65a; }
+.term-dot--closed { background: #738399; }
+.terminal-dock__tools { display: flex; align-items: center; gap: 5px; flex: none; }
+.term-distro { font-size: 11px; color: #a0b4c8; max-width: 112px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.term-min { width: 44px; height: 44px; border: 0; border-radius: 10px; background: #21354b; color: #d0e0ef; font-size: 19px; line-height: 1; cursor: pointer; touch-action: manipulation; }
+.terminal-dock__body { display: flex; flex-direction: column; min-height: 0; flex: none; height: 200px; height: clamp(166px, 28dvh, 224px); }
+.term-output { flex: 1 1 auto; min-width: 0; min-height: 0; height: auto; max-height: none; overflow-x: hidden; overflow-y: auto; overscroll-behavior: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; scrollbar-width: thin; scrollbar-color: #365775 #09101a; background: radial-gradient(500px 180px at 80% 0,#112234 0,transparent 70%),#09101a; padding: 10px 13px; }
+.term-output pre { margin: 0; font: 12px/1.65 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; color: #cbdbea; }
+.term-error { flex: none; padding: 6px 13px; color: #ffb2b2; background: rgba(255,100,100,.09); font: 12px/1.55 var(--font-sans); white-space: pre-wrap; overflow-wrap: anywhere; }
+.term-connect { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; padding: 8px 12px; background: #0e1824; border-top: 1px solid #223247; }
+.term-connect .term-error { width: 100%; margin: 0; padding: 4px 2px; background: transparent; text-align: left; }
+.term-connect__button { flex: none; min-height: 44px; min-width: 112px; padding: 0 18px; border: 1px solid #3b648c; border-radius: 9px; background: #17314b; color: #d4eaff; font: 650 13px/1 var(--font-sans); cursor: pointer; touch-action: manipulation; }
+.term-connect__button:disabled { opacity: .55; cursor: default; }
+.term-connect__button:focus-visible { outline: 2px solid #8ac9fa; outline-offset: 2px; }
+.term-exited { flex: none; padding: 6px 13px; color: #e8c289; background: rgba(240,182,90,.08); font: 12px/1.55 var(--font-sans); }
+.term-input { flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 3px max(8px, env(safe-area-inset-right, 0px)) 3px max(13px, env(safe-area-inset-left, 0px)); border-top: 1px solid #223247; background: #0e1824; }
+.term-input > span { color: #42d392; font-weight: 700; }
+.term-input input { flex: 1; min-width: 0; height: 44px; border: 0; outline: 0; background: transparent; color: #f1f7ff; font: 16px/1.4 var(--font-mono); }
+.term-input input::placeholder { color: #91a7bd; opacity: 1; font-size: 13px; }
+.term-input button { flex: none; min-height: 44px; min-width: 46px; padding: 0 14px; border: 1px solid #3b648c; border-radius: 9px; background: #17314b; color: #b9e0ff; font: 650 13px/1 var(--font-sans); cursor: pointer; touch-action: manipulation; }
+.term-input button:disabled { opacity: .55; cursor: default; }
+.terminal-dock.is-minimized .terminal-dock__bar { border-bottom: 0; }
+.terminal-dock :focus-visible { outline-offset: -3px; outline-color: #8ac9fa; }
+
+@media (max-width: 640px) {
+  .web-shell { --web-controls-height: calc(50px + env(safe-area-inset-bottom, 0px)); }
+  .web-shell > .shell__mark { left: 50%; transform: translateX(-50%); }
+  .web-shell > .shell__scroller > .shell__stage, .web-shell.shell--with-terminal > .shell__scroller > .shell__stage { padding-top: max(48px, calc(env(safe-area-inset-top, 0px) + 36px)); padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); padding-bottom: 24px; }
+  .web-shell > .shell__controls { padding-top: 3px; padding-bottom: max(3px, env(safe-area-inset-bottom, 0px)); }
+  .terminal-dock__bar { min-height: 50px; }
+  .term-distro { display: none; }
+  .terminal-dock__tabs button { padding: 0 11px; }
+  .terminal-dock__body { height: 184px; height: clamp(166px, 28dvh, 224px); }
+}
+
+@media (min-width: 641px) and (max-width: 1099px) {
+  .terminal-dock__body { height: clamp(170px, 27dvh, 214px); }
+}
+
+/* Wide screens: the dock is a real right-hand pane that spans both rows; the lesson scroller stops at its edge. */
+@media (min-width: 1100px) {
+  .web-shell.shell--with-terminal { display: grid; grid-template-columns: minmax(0, 1fr) clamp(360px, 29vw, 440px); grid-template-rows: minmax(0, 1fr) auto; }
+  .web-shell.shell--with-terminal > :has(> .terminal-dock) { grid-column: 2; grid-row: 1 / span 2; display: flex; min-height: 0; border-left: 1px solid #2a3b50; background: #09101a; }
+  .web-shell.shell--with-terminal > .terminal-dock { flex: 1; min-height: 0; border-top: 0; border-left: 0; box-shadow: none; }
+  .web-shell.shell--with-terminal > :has(> .terminal-dock) > .terminal-dock { flex: 1; min-height: 0; border-top: 0; box-shadow: none; }
+  .web-shell.shell--with-terminal .terminal-dock__body { flex: 1 1 0%; height: auto; }
+  .web-shell.shell--with-terminal .terminal-dock.is-minimized { flex: none; align-self: start; border-bottom: 1px solid #2a3b50; }
+  .web-shell.shell--with-terminal > .shell__scroller { grid-column: 1; grid-row: 1; height: auto; width: auto; align-self: stretch; }
+  .web-shell.shell--with-terminal > .shell__controls { grid-column: 1; grid-row: 2; }
+  .web-shell.shell--with-terminal > .shell__mark { left: max(34px, env(safe-area-inset-left, 0px)); }
+}
+
+@media (prefers-reduced-motion: reduce) { .web-shell * { scroll-behavior: auto !important; } }
+
+
+/* Header layout uses the same existing dock shell grid: header spans the top row, scroller the
+   left cell, and terminal stays in the native right column on wide screens. Keep all dock
+   measurements and flex direction from the established rules above. */
+.web-shell:has(> .shell__header) { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto auto; align-items:stretch; }
+.web-shell:has(> .shell__header) > .shell__header { grid-column:1; grid-row:1; min-height:48px; }
+.web-shell:has(> .shell__header) > .shell__scroller { grid-column:1; grid-row:2; height:auto; width:auto; min-height:0; align-self:stretch; }
+.web-shell:has(> .shell__header) > .shell__controls { grid-column:1; grid-row:3; }
+.web-shell:has(> .shell__header) > :has(> .terminal-dock) { grid-column:1; grid-row:4; display:flex; align-items:stretch; min-height:0; min-width:0; }
+.web-shell:has(> .shell__header) > :has(> .terminal-dock) > .terminal-dock { flex:1; min-height:0; width:100%; }
+@media (min-width:1100px) {
+  .web-shell.shell--with-terminal:has(> .shell__header) { grid-template-columns:minmax(0,1fr) clamp(360px,29vw,440px); grid-template-rows:auto minmax(0,1fr) auto; }
+  .web-shell.shell--with-terminal:has(> .shell__header) > .shell__header { grid-column:1 / -1; grid-row:1; }
+  .web-shell.shell--with-terminal:has(> .shell__header) > .shell__scroller { grid-column:1; grid-row:2; }
+  .web-shell.shell--with-terminal:has(> .shell__header) > .shell__controls { grid-column:1; grid-row:3; }
+  .web-shell.shell--with-terminal:has(> .shell__header) > :has(> .terminal-dock) { grid-column:2; grid-row:2 / span 2; align-self:stretch; align-items:stretch; }
+  .web-shell.shell--with-terminal:has(> .shell__header) > :has(> .terminal-dock) > .terminal-dock { flex:1; min-height:0; }
+  .web-shell.shell--with-terminal:has(> .shell__header) > :has(> .terminal-dock) > .terminal-dock.is-minimized { flex:none; align-self:start; }
+}

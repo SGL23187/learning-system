@@ -1,0 +1,8 @@
+import { useState } from 'react';
+import type { FrontendModuleManifest } from '@lms/contracts';
+import type { ClientModule, ModuleComponentProps } from '@lms/frontend-runtime/react';
+import { Button, Spinner } from '@lms/ui-kit';
+const contribution = { id: 'archive.panel', moduleId: 'frontend.archive-report', slot: 'primary' as const, componentKey: 'ArchivePanel', requiresRevealKey: 'ui.archive', order: 20 };
+const manifest: FrontendModuleManifest = { schemaVersion: 1, id: 'frontend.archive-report', version: '0.1.0', title: '学习存档', engineRange: '^0.1.0', requiresCapabilities: [], contributions: [contribution] };
+function ArchivePanel({ client, surface }: ModuleComponentProps) { const [busy, setBusy] = useState(false); const command = surface.commands.find((c) => c.id === 'archive.export'); if (!command) return null; const run = async () => { setBusy(true); try { await client.run(command.id); } finally { setBusy(false); } }; const exported = Boolean(surface.notices.some((n) => n.id === 'notice.last-export')); return <section tabIndex={-1} data-destination="archive" className="archive-card"><div><div className="archive-card__eyebrow">学习存档</div><h2>{exported ? '这份记录已经可以带走。' : '把这段学习记录带走。'}</h2><p>{exported ? '再次导出会生成一个新文件，原有存档单独保留。' : '把报告和原始证据打成一个压缩包。离开这台电脑，它仍然可以独立打开和核对。'}</p></div><Button variant={exported ? 'secondary' : 'primary'} disabled={!command.available || busy} onClick={() => void run()}>{busy ? <><Spinner label="正在生成存档" /> 正在生成…</> : command.title}</Button></section>; }
+export const archiveReportModule: ClientModule = { manifest, components: { ArchivePanel }, activate: () => {} };

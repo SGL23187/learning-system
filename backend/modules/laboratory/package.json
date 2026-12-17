@@ -1,0 +1,24 @@
+{
+  "name": "@lms/laboratory",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@lms/commands": "workspace:*",
+    "@lms/contracts": "workspace:*",
+    "@lms/provider-wsl": "workspace:*",
+    "@lms/workspace-store": "workspace:*",
+    "fflate": "0.8.2",
+    "zod": "4.1.13"
+  },
+  "devDependencies": {
+    "@lms/course-flipped-classroom": "workspace:*",
+    "@lms/course-os-experiments": "workspace:*"
+  }
+}

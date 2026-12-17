@@ -1,0 +1,26 @@
+{
+  "name": "@lms/frontend-experiment-inspector",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.tsx",
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ../../tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@lms/contracts": "workspace:*",
+    "@lms/frontend-runtime": "workspace:*",
+    "@lms/protocol": "workspace:*",
+    "@lms/ui-kit": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.3.0",
+    "happy-dom": "20.0.11"
+  }
+}

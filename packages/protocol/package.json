@@ -1,0 +1,18 @@
+{
+  "name": "@lms/protocol",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./mock-cli": "./src/mock-cli.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p ../../tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@lms/contracts": "workspace:*",
+    "zod": "4.1.13"
+  }
+}

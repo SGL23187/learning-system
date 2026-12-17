@@ -1,0 +1,8 @@
+import { describe, expect, it, vi } from 'vitest';
+import { isEditableTarget, routeKey } from './keyboard.ts';
+function key(overrides: Partial<Parameters<typeof routeKey>[0]> = {}): Parameters<typeof routeKey>[0] { return { key: 'p', ctrlKey: true, metaKey: false, shiftKey: false, altKey: false, preventDefault: vi.fn(), stopPropagation: vi.fn(), ...overrides }; }
+describe('keyboard router', () => {
+  it('maps Ctrl+P to quick open and Ctrl+Shift+P to commands only when commands are revealed', () => { const plain = key(); expect(routeKey(plain, true)).toBe('destinations'); expect(plain.preventDefault).toHaveBeenCalled(); expect(routeKey(key({ shiftKey: true }), true)).toBe('commands'); const hidden = key(); expect(routeKey(hidden, false)).toBeNull(); expect(hidden.preventDefault).not.toHaveBeenCalled(); });
+  it('supports meta, ignores alt and non-P, and respects claimed scopes', () => { expect(routeKey(key({ ctrlKey: false, metaKey: true }), true)).toBe('destinations'); expect(routeKey(key({ altKey: true }), true)).toBeNull(); expect(routeKey(key({ key: 'k' }), true)).toBeNull(); const claimed = key(); expect(routeKey(claimed, true, () => false)).toBeNull(); expect(claimed.preventDefault).not.toHaveBeenCalled(); });
+  it('detects inputs, contenteditable and terminal claims without a browser DOM', () => { expect(isEditableTarget({ tagName: 'INPUT' } as never)).toBe(true); expect(isEditableTarget({ tagName: 'DIV', isContentEditable: true } as never)).toBe(true); expect(isEditableTarget({ tagName: 'DIV', getAttribute: (name: string) => name === 'data-key-scope' ? 'terminal' : null } as never)).toBe(true); expect(isEditableTarget({ tagName: 'BUTTON' } as never)).toBe(false); expect(isEditableTarget(null)).toBe(false); });
+});

@@ -1,0 +1,39 @@
+{
+  "name": "learning-system-workspace",
+  "private": true,
+  "version": "0.5.3",
+  "type": "module",
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --exclude .runtime/** --exclude release/** --exclude \"**/node_modules/**\" --exclude \"**/dist/**\" --exclude \"**/fixtures/**\"",
+    "test:watch": "vitest",
+    "build": "node apps/web/build.mjs && node apps/desktop/build.mjs",
+    "build:web": "node apps/web/build.mjs",
+    "build:desktop": "node apps/desktop/build.mjs",
+    "start": "node tooling/start.mjs",
+    "dev": "tsx apps/host/src/main.ts",
+    "mock:host": "tsx packages/protocol/src/mock-cli.ts",
+    "package:release": "pnpm build && node tooling/package-release.mjs"
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.3.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "cordis": "4.0.0-rc.15",
+    "electron": "44.7.0",
+    "esbuild": "^0.25.10",
+    "fflate": "0.8.2",
+    "happy-dom": "20.0.11",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4",
+    "zod": "4.1.13"
+  }
+}

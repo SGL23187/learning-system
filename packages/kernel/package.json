@@ -1,0 +1,14 @@
+{
+  "name": "@lms/kernel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "cordis": "4.0.0-rc.15",
+    "@lms/contracts": "workspace:*",
+    "zod": "4.1.13"
+  }
+}

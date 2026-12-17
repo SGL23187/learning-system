@@ -1,0 +1,25 @@
+{
+  "name": "@lms/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@lms/contracts": "workspace:*",
+    "@lms/frontend-command-palette": "workspace:*",
+    "@lms/frontend-lesson-surface": "workspace:*",
+    "@lms/frontend-runtime": "workspace:*",
+    "@lms/frontend-shell": "workspace:*",
+    "@lms/protocol": "workspace:*",
+    "@lms/ui-kit": "workspace:*",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "@lms/frontend-archive-report": "workspace:*",
+    "@lms/frontend-system-logs": "workspace:*",
+    "@lms/frontend-environment-status": "workspace:*",
+    "@lms/frontend-terminal": "workspace:*",
+    "@lms/frontend-lab-workbench": "workspace:*"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@lms/frontend-coding-practice",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.tsx"
+  },
+  "dependencies": {
+    "@lms/contracts": "workspace:*",
+    "@lms/frontend-runtime": "workspace:*",
+    "@lms/ui-kit": "workspace:*",
+    "react": "19.2.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.3.0",
+    "happy-dom": "20.0.11"
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "startedAt": "2026-12-17T13:13:57.147Z",
+  "workspace": "C:\\Users\\SGL\\AppData\\Local\\Temp\\lms-coding-shot-ws-9yO60l",
+  "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "steps": [
+    {
+      "action": "cold ready",
+      "state": "OS\n开始学习\n高级学习系统\n⚙\n设置\nOS\n▤\n学习\n高级学习系统\n学习\n学习指南、课程步骤与学习存档\n本地工作区\n开始第一课\n→"
+    },
+    {
+      "afterStart": [
+        "▤学习",
+        "◈实验",
+        "⌨练习",
+        "⬡环境"
+      ]
+    },
+    {
+      "click": {
+        "x": 390.6875,
+        "y": 548.21875,
+        "text": "编译并运行"
+      }
+    }
+  ],
+  "url": "http://127.0.0.1:52166",
+  "before": {
+    "label": "before",
+    "title": "从编译报错到正确输出",
+    "source": "#include <stdio.h>\n\nint main(void)\n{\n    int answer = 21 * 2;\n    printf(\"answer=%d\\n\", answer)\n    return 0;\n}\n",
+    "result": "编译运行结果\n\n等待第一次运行\n\n点击编辑器下方的“编译并运行”，这里将显示真实的编译器或程序输出。",
+    "panel": "先从题目理解要做什么，再修改源码。编译、运行和输出对照都会在同一页完成。\n\nC · 编程练习 01\n从编译报错到正确输出\n\n在编辑器中修正这行 printf 语句，使程序编译通过并打印 answer=42。\n\nanswer.c\n源码已保存\nC 源代码\n保存源码\n编译并运行\n\n点击“编译并运行”，编译器和程序的实际输出会显示在下方。\n\n编译运行结果\n\n等待第一次运行\n\n点击编辑器下方的“编译并运行”，这里将显示真实的编译器或程序输出。\n\n使用题目给出的预期输出核对程序结果；核对依据是当前已运行源码的真实输出与退出状态。",
+    "buttons": [
+      {
+        "text": "保存源码",
+        "b": [
+          197.203125,
+          526.21875,
+          116.609375,
+          44
+        ],
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(22, 58, 80)"
+      },
+      {
+        "text": "编译并运行",
+        "b": [
+          324.8125,
+          526.21875,
+          131.75,
+          44
+        ],
+        "bg": "rgb(18, 89, 128)",
+        "fg": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "编译运行结果",
+        "b": [
+          177.203125,
+          645.8125,
+          89.28125,
+          23.796875
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "fg": "rgb(238, 245, 251)"
+      }
+    ],
+    "active": "practice",
+    "viewport": [
+      1440,
+      980
+    ],
+    "scroll": [
+      841,
+      841
+    ]
+  },
+  "click1": {
+    "x": 390.6875,
+    "y": 548.21875,
+    "text": "编译并运行"
+  },
+  "error": {
+    "label": "error",
+    "title": "从编译报错到正确输出",
+    "source": "#include <stdio.h>\n\nint main(void)\n{\n    int answer = 21 * 2;\n    printf(\"answer=%d\\n\", answer)\n    return 0;\n}\n",
+    "result": "编译结果\n未生成可执行文件 · 退出码 1\n\n编译器诊断（gcc · stderr）\n\nwsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。\r\n<stdin>: In function ‘main’:\n<stdin>:6:34: error: expected ‘;’ before ‘return’\n\n编译器：gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 · 观察时间：21:14:00\n\n编译未通过，还没有运行程序。请根据编译器给出的文件位置和诊断信息修改源码，再重新编译。",
+    "panel": "先从题目理解要做什么，再修改源码。编译、运行和输出对照都会在同一页完成。\n\nC · 编程练习 01\n从编译报错到正确输出\n\n在编辑器中修正这行 printf 语句，使程序编译通过并打印 answer=42。\n\nanswer.c\n源码已保存\nC 源代码\n保存源码\n编译并运行\n\n点击“编译并运行”，编译器和程序的实际输出会显示在下方。\n\n编译结果\n未生成可执行文件 · 退出码 1\n\n编译器诊断（gcc · stderr）\n\nwsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。\r\n<stdin>: In function ‘main’:\n<stdin>:6:34: error: expected ‘;’ before ‘return’\n\n编译器：gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 · 观察时间：21:14:00\n\n编译未通过，还没有运行程序。请根据编译器给出的文件位置和诊断信息修改源码，再重新编译。\n\n为什么编译失败？\n\n先看提示指向的位置。 gcc 在 main 的 return 前预期遇到分号，说明前一条语句没有以 ; 结束。\n\n在 C 语言中，语句末尾的 ; 是语法的一部分，编译器靠它判断表达式语句在哪里结束。回到编辑器，检查 printf(...) 这一行的末尾。\n\n怎样修改： 根据第一条错误检查对应行的标点，补上缺失的 ; 后点击“编译并运行”。如果还有其他诊断，再按新结果继续修正。\n\n修改后的代码将重新编译；只有编译成功，才会运行生成的可执行文件。\n\n使用题目给出的预期输出核对程序结果；核对依据是当前已运行源码的真实输出与退出状态。",
+    "buttons": [
+      {
+        "text": "保存源码",
+        "b": [
+          192.203125,
+          526.21875,
+          116.609375,
+          44
+        ],
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(22, 58, 80)"
+      },
+      {
+        "text": "编译并运行",
+        "b": [
+          319.8125,
+          525.21875,
+          131.75,
+          44
+        ],
+        "bg": "rgb(10, 75, 112)",
+        "fg": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "编译结果",
+        "b": [
+          172.203125,
+          645.8125,
+          59.53125,
+          23.796875
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "fg": "rgb(238, 245, 251)"
+      }
+    ],
+    "active": "practice",
+    "viewport": [
+      1440,
+      980
+    ],
+    "scroll": [
+      1155,
+      841
+    ],
+    "stderr": "编译结果\n未生成可执行文件 · 退出码 1\n\n编译器诊断（gcc · stderr）\n\nwsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。\r\n<stdin>: In function ‘main’:\n<stdin>:6:34: error: expected ‘;’ before ‘return’\n\n编译器：gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 · 观察时间：21:14:00\n\n编译未通过，还没有运行程序。请根据编译器给出的文件位置和诊断信息修改源码，再重新编译。"
+  },
+  "keyboardEditDiff": {
+    "oneLineChanged": true
+  },
+  "modifiedButNotRerun": {
+    "label": "modified",
+    "title": "从编译报错到正确输出",
+    "source": "#include <stdio.h>\n\nint main(void)\n{\n    int answer = 21 * 2;\n    printf(\"answer=%d\\n\", answer);\n    return 0;\n}\n",
+    "result": "编译运行结果\n\n等待第一次运行\n\n点击编辑器下方的“编译并运行”，这里将显示真实的编译器或程序输出。",
+    "panel": "先从题目理解要做什么，再修改源码。编译、运行和输出对照都会在同一页完成。\n\nC · 编程练习 01\n从编译报错到正确输出\n\n在编辑器中修正这行 printf 语句，使程序编译通过并打印 answer=42。\n\nanswer.c\n当前编辑尚未运行\nC 源代码\n保存源码\n编译并运行\n\n点击“编译并运行”，编译器和程序的实际输出会显示在下方。\n\n编译运行结果\n\n等待第一次运行\n\n点击编辑器下方的“编译并运行”，这里将显示真实的编译器或程序输出。\n修改之后，重新编译并运行\n\n编辑器中是更新后的源码。下面的提示只对应上一次运行；点击“编译并运行”后再核对新的输出。\n\n使用题目给出的预期输出核对程序结果；核对依据是当前已运行源码的真实输出与退出状态。",
+    "buttons": [
+      {
+        "text": "保存源码",
+        "b": [
+          197.203125,
+          526.21875,
+          116.609375,
+          44
+        ],
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(22, 58, 80)"
+      },
+      {
+        "text": "编译并运行",
+        "b": [
+          324.8125,
+          526.21875,
+          131.75,
+          44
+        ],
+        "bg": "rgb(18, 89, 128)",
+        "fg": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "编译运行结果",
+        "b": [
+          177.203125,
+          645.8125,
+          89.28125,
+          23.796875
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "fg": "rgb(238, 245, 251)"
+      }
+    ],
+    "active": "practice",
+    "viewport": [
+      1440,
+      1240
+    ],
+    "scroll": [
+      1101,
+      1101
+    ]
+  },
+  "success": {
+    "label": "success",
+    "title": "从编译报错到正确输出",
+    "source": "#include <stdio.h>\n\nint main(void)\n{\n    int answer = 21 * 2;\n    printf(\"answer=%d\\n\", answer);\n    return 0;\n}\n",
+    "result": "程序运行结果\n程序退出码 0\n\n实际标准输出（stdout）\n\nanswer=42\n\n\n标准错误（stderr）\n\nwsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。\r\n\n编译器：gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 · 观察时间：21:14:02\n输出比对\n预期输出\nanswer=42\n\n实际输出\nanswer=42\n\n逐字比较\n一致：实际标准输出与预期输出逐字相同。\n退出状态\n退出码为 0。",
+    "panel": "先从题目理解要做什么，再修改源码。编译、运行和输出对照都会在同一页完成。\n\nC · 编程练习 01\n从编译报错到正确输出\n\n在编辑器中修正这行 printf 语句，使程序编译通过并打印 answer=42。\n\nanswer.c\n源码已保存\nC 源代码\n保存源码\n编译并运行\n\n点击“编译并运行”，编译器和程序的实际输出会显示在下方。\n\n程序运行结果\n程序退出码 0\n\n实际标准输出（stdout）\n\nanswer=42\n\n\n标准错误（stderr）\n\nwsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。\r\n\n编译器：gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 · 观察时间：21:14:02\n输出比对\n预期输出\nanswer=42\n\n实际输出\nanswer=42\n\n逐字比较\n一致：实际标准输出与预期输出逐字相同。\n退出状态\n退出码为 0。\n把输出、代码与题目对上\n\n再次核对： 预期与实际的文本、数字和末尾换行一致，退出码为 0。此时编译运行成功。\n\n回到源码，试着用自己的话解释：21 * 2 如何得到 42，%d 怎样把这个整数值放进格式串，而 表示换行。还可以尝试改变算式或格式串，重新编译运行，对照输出发生了什么变化。\n\n使用题目给出的预期输出核对程序结果；核对依据是当前已运行源码的真实输出与退出状态。",
+    "buttons": [
+      {
+        "text": "保存源码",
+        "b": [
+          192.203125,
+          363.21875,
+          116.609375,
+          44
+        ],
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(22, 58, 80)"
+      },
+      {
+        "text": "编译并运行",
+        "b": [
+          319.8125,
+          363.21875,
+          131.75,
+          44
+        ],
+        "bg": "rgb(18, 89, 128)",
+        "fg": "rgb(255, 255, 255)"
+      },
+      {
+        "text": "程序运行结果",
+        "b": [
+          172.203125,
+          482.8125,
+          89.28125,
+          23.796875
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "fg": "rgb(238, 245, 251)"
+      },
+      {
+        "text": "输出比对",
+        "b": [
+          172.203125,
+          791.6875,
+          754,
+          23.546875
+        ],
+        "bg": "rgba(0, 0, 0, 0)",
+        "fg": "rgb(25, 43, 57)"
+      }
+    ],
+    "active": "practice",
+    "viewport": [
+      1440,
+      1240
+    ],
+    "scroll": [
+      1264,
+      1101
+    ]
+  },
+  "stateOnDisk": {
+    "schemaVersion": 1,
+    "courseId": "course.os-c-practice",
+    "lessonId": "lesson.c-first",
+    "exerciseId": "c.first-compile",
+    "title": "从编译报错到正确输出",
+    "summary": "写一段最小的C程序，先让编译器明白你的意图，再让程序打印预期结果。",
+    "objective": "在编辑器中修正这行 printf 语句，使程序编译通过并打印 answer=42。",
+    "instructions": "源文件已保存为 coding/answer.c。点击“编译并运行”会用 gcc 保存最新源码并编译；编译通过后将在同一 Linux 环境中运行程序。先对照编译器提示找到问题，再修改源码、重新编译，并将真实输出与预期输出逐行比较。",
+    "language": "c",
+    "fileName": "answer.c",
+    "executableName": "answer.exe",
+    "source": "#include <stdio.h>\n\nint main(void)\n{\n    int answer = 21 * 2;\n    printf(\"answer=%d\\n\", answer);\n    return 0;\n}\n",
+    "expectedOutput": "answer=42\n",
+    "result": {
+      "kind": "run",
+      "ok": true,
+      "sourceHash": "23d6b09334911d84a90678c3e97ec95858d0a5cd2dce8785b0d4da9099691db3",
+      "exitCode": 0,
+      "stdout": "answer=42\n",
+      "stderr": "wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。\r\n",
+      "durationMs": 121,
+      "observedAt": "2026-12-17T13:14:02.030Z",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "timedOut": false
+    }
+  },
+  "resultScreenshotFile": "D:\\3Study\\2Homework\\USTB-Shahe-Courses\\Modern_Operating_Systems\\.runtime\\report-project-real-20261217\\screenshots\\04-success-output.png",
+  "reloadSource": "#include <stdio.h>\n\nint main(void)\n{\n    int answer = 21 * 2;\n    printf(\"answer=%d\\n\", answer);\n    return 0;\n}\n",
+  "reloadResult": "程序运行结果\n程序退出码 0\n\n实际标准输出（stdout）\n\nanswer=42\n\n\n标准错误（stderr）\n\nwsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。\r\n\n编译器：gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 · 观察时间：21:14:02\n输出比对\n预期输出\nanswer=42\n\n实际输出\nanswer=42\n\n逐字比较\n一致：实际标准输出与预期输出逐字相同。\n退出状态\n退出码为 0。",
+  "reloadedSavedMatches": true,
+  "passBeforeReload": true,
+  "passAfterReload": true,
+  "expected": "answer=42\n"
+}

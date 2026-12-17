@@ -1,0 +1,10 @@
+/* C exercise is a working sheet inset in the sidebar shell. */
+.web-shell[data-workspace-active="practice"] { background:#e9eef2; color:#142939; }
+.web-shell[data-workspace-active="practice"] .lms-workspace-chrome, .web-shell[data-workspace-active="practice"] .lms-activitybar { background:#132637; color:#e2edf5; border-color:#2d4254; }
+.web-shell[data-workspace-active="practice"] .lms-activitybar__brand { background:#1c3c51; color:#d4edfa; }
+.web-shell[data-workspace-active="practice"] .lms-activitybar__item { color:#adc4d5; }
+.web-shell[data-workspace-active="practice"] .lms-activitybar__item.is-active { color:#f0f9ff; background:#23526b; }
+.web-shell[data-workspace-active="practice"] .lms-workspace-title__description { color:#a8c7db; }
+.web-shell[data-workspace-active="practice"] > .shell__scroller > .shell__stage { max-width:920px; padding:20px 20px 28px; gap:10px; }
+.web-shell[data-workspace-active="practice"] .shell__controls .command-trigger { background:#31536b; color:#f2f8ff; border-color:#4b6d86; }
+@media (max-width:760px) { .web-shell[data-workspace-active="practice"] > .shell__scroller > .shell__stage { padding:14px 10px 22px; } }

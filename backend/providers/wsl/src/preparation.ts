@@ -1,0 +1,26 @@
+import type { EnvironmentReport } from '@lms/environments';
+export interface PreparationCommand { id: string; title: string; argv: string[]; requiresElevation: boolean; mayRequireRestart: boolean; description: string; }
+export interface PreparationPlan { state: 'ready' | 'confirmation-required' | 'manual'; summary: string; commands: PreparationCommand[]; }
+const distributionPattern = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
+/** Pure planner over a WSL report. It never executes commands and never assumes a distribution is installed. */
+export function planWslPreparation(report: EnvironmentReport, distribution = 'Ubuntu-24.04'): PreparationPlan {
+  if (!distributionPattern.test(distribution)) throw new Error('目标发行版名称无效');
+  if (report.providerId !== 'wsl') throw new Error('准备计划只接受 WSL 环境报告');
+  if (report.state === 'ready') return { state: 'ready', summary: 'WSL 已经就绪。', commands: [] };
+  if (report.state === 'unavailable') return { state: 'manual', summary: '未找到 WSL 命令，需要在 Windows 中手动启用虚拟化与 WSL 可选功能。', commands: [{ id: 'manual-enable-feature', title: '手动启用 WSL', argv: [], requiresElevation: true, mayRequireRestart: true, description: report.summary }] };
+  if (report.state === 'error' || report.state === 'unknown') return { state: 'manual', summary: '探测尚未得到可靠结果，先重试只读探测。', commands: [] };
+  if (report.state === 'waiting-restart') return { state: 'confirmation-required', summary: '系统准备正在等待重启，重启后重新探测。', commands: [] };
+  const listsDistributions = Array.isArray(report.details.distributions);
+  if (listsDistributions && (report.details.distributions as unknown[]).length === 0) return { state: 'confirmation-required', summary: `WSL 组件可用，准备安装发行版 ${distribution}。这一步会更改系统。`, commands: [{ id: 'install-distribution', title: `安装 ${distribution}`, argv: ['wsl.exe', '--install', '-d', distribution, '--no-launch'], requiresElevation: true, mayRequireRestart: true, description: '安装后仍需单独启动并初始化发行版。' }] };
+  return { state: 'confirmation-required', summary: '需要准备 WSL 组件与发行版。这会请求管理员权限，可能要求重启。', commands: [{ id: 'install-wsl', title: '安装 WSL 组件', argv: ['wsl.exe', '--install', '--no-distribution'], requiresElevation: true, mayRequireRestart: true, description: report.summary }, { id: 'install-distribution', title: `安装 ${distribution}`, argv: ['wsl.exe', '--install', '-d', distribution, '--no-launch'], requiresElevation: true, mayRequireRestart: true, description: 'WSL 组件可用后准备发行版。' }] };
+}
+export interface PreparationCommandResult { exitCode: number | null; stderr?: string; cancelled?: boolean; }
+export type PreparationExecutor = (argv: string[], command: PreparationCommand, progress: { step: PreparationCommand['id']; attempt: number }) => Promise<PreparationCommandResult>;
+export interface PreparationOutcome { state: 'ready' | 'confirmation-required' | 'manual' | 'waiting-restart' | 'failed'; summary: string; executed: string[]; report: EnvironmentReport; plan: PreparationPlan; }
+/** Coordinates explicit, consented commands; re-probes after each mutation and stops when a restart is likely required. */
+export class WslPreparationCoordinator {
+  constructor(private readonly probe: () => Promise<EnvironmentReport>, private readonly execute: PreparationExecutor) {}
+  async prepare(options: { distribution?: string; allowSystemChanges: boolean }): Promise<PreparationOutcome> { const distribution = options.distribution ?? 'Ubuntu-24.04'; let report = await this.probe(); let plan = planWslPreparation(report, distribution); const executed: string[] = []; if (plan.state === 'ready' || plan.state === 'manual') return { state: plan.state, summary: plan.summary, executed, report, plan }; if (plan.state === 'confirmation-required' && plan.commands.length === 0) return { state: 'waiting-restart', summary: plan.summary, executed, report, plan }; if (!options.allowSystemChanges) return { state: 'confirmation-required', summary: plan.summary, executed, report, plan };
+    for (let attempt = 0; attempt < 4; attempt += 1) { const command = plan.commands.find((candidate) => !executed.includes(candidate.id)); if (!command || command.argv.length === 0) return { state: 'manual', summary: plan.summary, executed, report, plan }; const result = await this.execute(command.argv, command, { step: command.id, attempt: attempt + 1 }); if (result.cancelled) return { state: 'failed', summary: '准备操作已取消；已经执行的系统更改未被撤销。', executed, report, plan }; if (result.exitCode !== 0) return { state: 'failed', summary: `步骤「${command.title}」失败：${result.stderr || '退出码 ' + String(result.exitCode)}`, executed, report, plan }; executed.push(command.id); report = await this.probe(); plan = planWslPreparation(report, distribution); if (plan.state === 'ready') return { state: 'ready', summary: plan.summary, executed, report, plan }; if (report.state === 'waiting-restart') return { state: 'waiting-restart', summary: '系统正在等待重启，重启后继续检查。', executed, report, plan }; if (command.mayRequireRestart) return { state: 'waiting-restart', summary: `步骤「${command.title}」已提交，系统可能要求重启。重启后重新检查即可继续。`, executed, report, plan }; const next = plan.commands.find((candidate) => !executed.includes(candidate.id)); if (!next) return { state: 'waiting-restart', summary: '准备命令已完成，但探测仍显示环境尚未就绪。请重启或稍后重新检查。', executed, report, plan }; } return { state: 'waiting-restart', summary: '本轮准备步骤已执行，等待系统完成或重启后继续。', executed, report, plan };
+  }
+}
