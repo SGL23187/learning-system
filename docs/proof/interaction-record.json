@@ -1,7 +1,7 @@
 {
   "startedAt": "2026-12-17T13:13:57.147Z",
-  "workspace": "C:\\Users\\SGL\\AppData\\Local\\Temp\\lms-coding-shot-ws-9yO60l",
-  "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "workspace": "<temporary course workspace>",
+  "browser": "Chrome (installed local browser)",
   "steps": [
     {
       "action": "cold ready",
@@ -23,7 +23,7 @@
       }
     }
   ],
-  "url": "http://127.0.0.1:52166",
+  "url": "<ephemeral loopback test host>",
   "before": {
     "label": "before",
     "title": "从编译报错到正确输出",
@@ -275,7 +275,6 @@
       "timedOut": false
     }
   },
-  "resultScreenshotFile": "D:\\3Study\\2Homework\\USTB-Shahe-Courses\\Modern_Operating_Systems\\.runtime\\report-project-real-20261217\\screenshots\\04-success-output.png",
   "reloadSource": "#include <stdio.h>\n\nint main(void)\n{\n    int answer = 21 * 2;\n    printf(\"answer=%d\\n\", answer);\n    return 0;\n}\n",
   "reloadResult": "程序运行结果\n程序退出码 0\n\n实际标准输出（stdout）\n\nanswer=42\n\n\n标准错误（stderr）\n\nwsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。\r\n\n编译器：gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 · 观察时间：21:14:02\n输出比对\n预期输出\nanswer=42\n\n实际输出\nanswer=42\n\n逐字比较\n一致：实际标准输出与预期输出逐字相同。\n退出状态\n退出码为 0。",
   "reloadedSavedMatches": true,
